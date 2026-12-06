@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Discover Kolkata's landmarks, street food and culture, and build your own day plan.">
+<meta name="theme-color" content="#fbf1df">
+<title>Explore Kolkata</title>
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+<script src="corners.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead" id="top">
+  <div class="wrap header-row">
+    <a href="#top" class="brand"><span class="brand-icon" aria-hidden="true">✳</span> Explore Kolkata</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main navigation">
+      <a href="#places">Places</a><a href="#food">Food</a><a href="#culture">Culture</a><a href="#itineraries">Itineraries</a>
+      <a href="#your-kolkata">Your Kolkata</a>
+      <a class="nav-plan" href="#plan">My Day Plan <span id="count">0</span></a>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <section class="hero" aria-labelledby="hero-title">
+    <img class="hero-photo" src="assets/bridge.jpg" alt="Howrah Bridge spanning the Hooghly River" fetchpriority="high">
+    <div class="wrap hero-inner">
+      <p class="eyebrow">Explore Your Own Kolkata</p>
+      <h1 id="hero-title">Explore Kolkata</h1>
+      <p>Riverside walks, book-lined streets, and a city best discovered on your own terms.</p>
+      <div class="hero-actions"><a class="button primary" href="#places">Discover Places</a><a class="button light" href="#itineraries">Plan Your Day</a><a class="hero-campaign" href="#your-kolkata">Share your corner</a></div>
+    </div>
+    <p class="hero-caption">Howrah Bridge · Hooghly River</p>
+  </section>
+  <section id="places" class="wrap section" aria-labelledby="places-title">
+    <div class="section-head"><p class="eyebrow">The city guide</p><h2 id="places-title">Places to discover</h2><p>Start with the landmarks or follow your curiosity into Kolkata’s neighborhoods.</p></div>
+    <div class="controls">
+      <div class="search-control"><label for="search">Search places</label><input id="search" type="search" placeholder="Try College Street"></div>
+      <div><label for="category">Category</label><select id="category"><option value="">All categories</option></select></div>
+    </div>
+    <p id="results" class="results" role="status"></p>
+    <div id="place-grid" class="grid"></div>
+    <div id="empty" class="empty" hidden><h3>No places match</h3><p>Try a different name or reset your filters.</p><button class="button primary" id="reset" type="button">Reset filters</button></div>
+  </section>
+  <section id="food" class="band section" aria-labelledby="food-title"><div class="wrap">
+    <div class="section-head"><p class="eyebrow">At the table</p><h2 id="food-title">A taste of Kolkata</h2><p>Four local favorites and where to look for them.</p></div>
+    <div id="food-grid" class="grid food-grid"></div>
+  </div></section>
+  <section id="culture" class="wrap section" aria-labelledby="culture-title">
+    <div class="section-head"><p class="eyebrow">Craft, books &amp; festivals</p><h2 id="culture-title">Kolkata in its own words</h2></div>
+    <div id="culture-grid" class="grid"></div>
+  </section>
+  <section id="your-kolkata" class="campaign section" aria-labelledby="campaign-title">
+    <div class="wrap">
+      <div class="campaign-layout">
+        <div class="campaign-story">
+          <p class="eyebrow">Your neighborhood, your story</p>
+          <h2 id="campaign-title">Explore Your Own Kolkata</h2>
+          <p>A sweet shop you always return to. A lane that comes alive after dark. Add a photo of a corner of Kolkata that means something to you.</p>
+          <figure class="campaign-postcard">
+            <img src="assets/college.jpg" alt="A street scene on College Street" width="640" height="400" loading="lazy">
+            <figcaption>College Street, Kolkata</figcaption>
+          </figure>
+        </div>
+        <form id="corner-form" class="corner-form" aria-labelledby="corner-heading">
+          <h3 id="corner-heading">Share your corner</h3>
+          <p class="form-note">Photos and stories are saved in this browser’s gallery.</p>
+          <label for="corner-name">Name of your corner</label>
+          <input id="corner-name" name="name" required maxlength="80" placeholder="e.g. The bookstall on College Street">
+          <label for="corner-note">What makes it yours? <span>(optional)</span></label>
+          <textarea id="corner-note" name="note" rows="3" maxlength="400" placeholder="Tell us what you notice, remember, or go back for."></textarea>
+          <label for="corner-photo">Choose a photo</label>
+          <input id="corner-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="photo-help" required>
+          <p class="form-note" id="photo-help">JPG, PNG or WebP up to 10 MB.</p>
+          <img id="corner-preview" class="corner-preview" alt="Preview of your selected photo" hidden>
+          <button type="submit" class="button primary">Add to my gallery</button>
+          <p id="corner-status" class="form-status" role="status"></p>
+        </form>
+      </div>
+      <div class="corner-gallery">
+        <h3>My Kolkata gallery</h3>
+        <p id="corner-empty">Your photos will appear here when you add a corner.</p>
+        <div id="corner-grid" class="grid"></div>
+      </div>
+    </div>
+  </section>
+  <section id="itineraries" class="routes section" aria-labelledby="route-title"><div class="wrap">
+    <div class="section-head"><p class="eyebrow">Make a day of it</p><h2 id="route-title">Two ways to explore</h2><p>Follow a route or use it as a starting point for your own day.</p></div>
+    <div id="route-grid" class="route-grid"></div>
+  </div></section>
+  <section id="plan" class="wrap section" aria-labelledby="plan-title">
+    <div class="section-head"><p class="eyebrow">Your saved stops</p><h2 id="plan-title">My Day Plan</h2><p>Keep the places you want to visit together on this device.</p></div>
+    <div id="plan-empty" class="empty"><h3>Your plan is empty</h3><p>Save a place from the city guide to start your list.</p><a class="button outline" href="#places">Browse places</a></div>
+    <ul id="plan-list" class="plan-list"></ul>
+    <p id="announcement" class="sr-only" role="status"></p>
+    <p id="storage-warning" role="status" hidden>Your browser is blocking local storage. Changes may be lost when you reload.</p>
+  </section>
+</main>
+<footer>
+  <div class="wrap footer-top"><a class="brand" href="#top"><span class="brand-icon" aria-hidden="true">✳</span> Explore Kolkata</a><div><a href="photo-credits.html">Photo credits</a><a href="#top">Back to top</a></div></div>
+  <div class="track" aria-hidden="true"><span class="tram"><i></i><b></b></span></div>
+</footer>
+</body>
+</html>
+
